@@ -2,6 +2,7 @@ import {
   ChannelType,
   PermissionsBitField,
   SlashCommandBuilder,
+  MessageFlags,
 } from "discord.js";
 import { SlashCommand } from "../../../types";
 import { EmbedBuilder } from "@discordjs/builders";
@@ -76,7 +77,7 @@ export const command: SlashCommand = {
             }
           ),
       ],
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
 
     sentry(

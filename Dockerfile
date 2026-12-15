@@ -1,4 +1,4 @@
-FROM node:23 as base
+FROM node:26 AS base
 
 ENV TZ=Europe/Paris
 ENV NODE_PATH=./build

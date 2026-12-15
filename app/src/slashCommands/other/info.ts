@@ -4,6 +4,7 @@ import {
   ButtonStyle,
   EmbedBuilder,
   SlashCommandBuilder,
+  MessageFlags,
 } from "discord.js";
 import { SlashCommand } from "../../../types";
 import { sentry } from "../../manager/sentry";
@@ -29,7 +30,7 @@ export const command: SlashCommand = {
           }),
       ],
       components: [createRowActionButton()],
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
 
     sentry(

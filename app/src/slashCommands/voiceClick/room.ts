@@ -4,6 +4,7 @@ import {
   EmbedBuilder,
   ChannelType,
   PermissionsBitField,
+  MessageFlags,
 } from "discord.js";
 import { SlashCommand } from "../../../types";
 import sentry from "../../manager/sentry";
@@ -45,7 +46,7 @@ export const command: SlashCommand = {
               )
               .setColor(Colors.Gold),
           ],
-          ephemeral: true,
+          flags: MessageFlags.Ephemeral,
         });
 
         sentry(
@@ -65,7 +66,7 @@ export const command: SlashCommand = {
               .setDescription(error.toString())
               .setColor(Colors.Red),
           ],
-          ephemeral: true,
+          flags: MessageFlags.Ephemeral,
         });
 
         sentry(

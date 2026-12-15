@@ -3,7 +3,7 @@ import { colors, sendDebug, sendError } from "./consoleManager";
 import { kill } from "process";
 
 export function initConfiguration() {
-  dotenv.config();
+  dotenv.config({ quiet: true });
 
   sendDebug("Starting in " + process.env.APP_ENV + " mode.");
 

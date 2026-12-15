@@ -1,4 +1,4 @@
-import { Colors, SlashCommandBuilder } from "discord.js";
+import { Colors, SlashCommandBuilder, MessageFlags } from "discord.js";
 import { SlashCommand } from "../../../types";
 import { EmbedBuilder } from "@discordjs/builders";
 import { createTicket } from "../../manager/ticketManager";
@@ -17,7 +17,7 @@ export const command: SlashCommand = {
           .setColor(Colors.Grey)
           .setDescription(`Création de votre ticket en cour...`),
       ],
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
 
     const isTicketCreated = await createTicket(interaction.user, interaction.guild);

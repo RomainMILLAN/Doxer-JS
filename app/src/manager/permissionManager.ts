@@ -2,6 +2,7 @@ import {
   CommandInteraction,
   GuildMember,
   GuildMemberRoleManager,
+  MessageFlags,
 } from "discord.js";
 import sentry from "./sentry";
 import { xMark } from "./enum/icon";
@@ -89,7 +90,7 @@ function slashCommandNotAuthorized(
 ) {
   interaction.reply({
     embeds: [restrictionMemberEmbed()],
-    ephemeral: true,
+    flags: MessageFlags.Ephemeral,
   });
 
   sentry(
