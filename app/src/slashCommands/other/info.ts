@@ -3,12 +3,13 @@ import {
   ButtonBuilder,
   ButtonStyle,
   EmbedBuilder,
-  SlashCommandBuilder,
   MessageFlags,
+  SlashCommandBuilder,
 } from "discord.js";
 import { SlashCommand } from "../../../types";
 import { sentry } from "../../manager/sentry";
 import { linkMark, robotMark, whiteCheckMark } from "../../manager/enum/icon";
+import { APP_VERSION } from "../../version";
 
 export const command: SlashCommand = {
   name: "info",
@@ -16,10 +17,10 @@ export const command: SlashCommand = {
     .setName("info")
     .setDescription("Affiche les informations du bot"),
   execute: async (interaction) => {
-    interaction.reply({
+    await interaction.reply({
       embeds: [
         new EmbedBuilder()
-          .setTitle(`${robotMark} Doxer JS`)
+          .setTitle(`${robotMark} Doxer JS v${APP_VERSION}`)
           .setDescription(
             `Bot développer par [Romain MILLAN](https://romainmillan.fr).\nCe bot permet l'utilisation de commande pour simplifier la configuration et la modération sur des serveurs discords`
           )
@@ -30,7 +31,7 @@ export const command: SlashCommand = {
           }),
       ],
       components: [createRowActionButton()],
-      flags: MessageFlags.Ephemeral,
+      flags: [MessageFlags.Ephemeral],
     });
 
     sentry(
@@ -56,7 +57,5 @@ function createRowActionButton() {
     .setLabel("Repository Github")
     .setStyle(ButtonStyle.Link);
 
-  const row: any = new ActionRowBuilder().addComponents(romainMillanLink, githubButtonLink);
-
-  return row;
+  return new ActionRowBuilder<ButtonBuilder>().addComponents(romainMillanLink, githubButtonLink);
 }

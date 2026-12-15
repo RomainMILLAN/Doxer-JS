@@ -15,14 +15,14 @@ export const command: SlashCommand = {
     const user = interaction.options.get('user')?.user;
 
     if (!user) {
-      interaction.reply({
+      await interaction.reply({
         embeds: [
           new EmbedBuilder()
             .setTitle(`${interdictionMark} Utilisateur non trouvée`)
             .setDescription(`Vous devez indiquer un utilisateur valide`)
             .setColor(Colors.Red),
         ],
-        flags: MessageFlags.Ephemeral,
+        flags: [MessageFlags.Ephemeral],
       });
 
       sentry(
@@ -30,22 +30,22 @@ export const command: SlashCommand = {
         "DiscordProfiler/Avatar",
         "Utilisateur indiqué non trouvée",
         interaction.user,
-        `/avatar user:${user.id}`
+        `/avatar user:${interaction.options.get('user')?.value ?? 'unknown'}`
       );
 
       return;
     }
 
-    interaction.reply({
+    const avatarUrl = user.avatarURL() ?? user.defaultAvatarURL;
+
+    await interaction.reply({
       embeds: [
         new EmbedBuilder()
           .setTitle(`${windowMark} Avatar de ${user.displayName}`)
           .setDescription(
-            `Cliquez [ici](${user
-              .avatarURL()
-              .toString()}) pour l\'afficher en grand`
+            `Cliquez [ici](${avatarUrl}) pour l\'afficher en grand`
           )
-          .setImage(user.avatarURL().toString())
+          .setImage(avatarUrl)
           .setColor(Colors.Navy),
       ],
     });

@@ -1,15 +1,13 @@
 {
   "compilerOptions": {
     "target": "es2022",
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "strict": false,
-    "types": ["node"],
-    "rootDir": "./src",
-    "outDir": "dist",
+    "module": "commonjs",
     "esModuleInterop": true,
     "skipDefaultLibCheck": true,
-    "skipLibCheck": true
-  },
-  "include": ["src", "types.d.ts"]
+    "skipLibCheck": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "rootDir": "./src",
+    "outDir": "dist"
+  }
 }
