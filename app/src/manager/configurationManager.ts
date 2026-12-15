@@ -4,7 +4,7 @@ import { colors, sendDebug, sendError } from "./consoleManager";
 import { kill } from "process";
 
 export function initConfiguration() {
-  dotenv.config();
+  dotenv.config({ quiet: true });
   mkdirSync("./logs", { recursive: true });
 
   sendDebug("Starting in " + process.env.APP_ENV + " mode.");
