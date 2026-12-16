@@ -8,7 +8,8 @@ COPY ./app ./
 RUN npx tsc
 
 # Image de prod : dépendances d'exécution et code compilé seulement.
-FROM node:26-slim
+# Nommée « base » : le compose de prod la cible (target: base).
+FROM node:26-slim AS base
 
 ENV TZ=Europe/Paris
 ENV NODE_ENV=production
