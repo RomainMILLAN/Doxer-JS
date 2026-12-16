@@ -3,7 +3,7 @@ name: Deps updates
 on:
   schedule:
     # Jamais à l'heure pile : GitHub y retarde ou abandonne des exécutions planifiées.
-    # Le schedule n'est lu que sur la branche par défaut (develop).
+    # Le schedule n'est lu que sur la branche par défaut (main).
     - cron: '23 4 * * *'
   workflow_dispatch:
 
@@ -57,7 +57,7 @@ jobs:
         with:
           token: ${{ steps.token.outputs.token }}
           branch: deps/daily
-          base: develop
+          base: main
           delete-branch: true
           sign-commits: true
           commit-message: 'chore: Met à jour les dépendances'

@@ -1,6 +1,6 @@
 # Bot de mise à jour des dépendances
 
-Chaque jour, le workflow `.github/workflows/deps-updates.yml` recalcule depuis `develop`
+Chaque jour, le workflow `.github/workflows/deps-updates.yml` recalcule depuis `main`
 toutes les mises à jour npm autorisées par les plages de `app/package.json` (patch et minor,
 failles comprises). Il pousse le résultat sur la branche fixe `deps/daily` et ouvre, met à
 jour ou ferme **une seule PR**.
@@ -34,7 +34,7 @@ git checkout app/package-lock.json   # annule le test
 3. **Label** `dependencies` : `gh label create dependencies --color 0366d6`.
 4. **Dependabot** : garder les *alerts*, ne **pas** activer les *security updates* (sinon
    une PR par paquet en doublon de celle du bot).
-5. Fusionner le workflow sur `develop` : le planning n'est lu que sur la branche par défaut.
+5. Fusionner le workflow sur `main` : le planning n'est lu que sur la branche par défaut.
 
 ## Exploitation
 
@@ -56,6 +56,6 @@ git checkout app/package-lock.json   # annule le test
   chaque `resolved` pointe sur `registry.npmjs.org` et que chaque entrée a une `integrity`.
   Il ne compare pas le patch aux métadonnées du registre (c'est ce qu'apporte le niveau
   durci).
-- Sans protection de branche, le jeton de l'App peut techniquement pousser sur `develop`.
+- Sans protection de branche, le jeton de l'App peut techniquement pousser sur `main`.
 - Aucun signal de vie : si les runs échouent sans que personne ne regarde, il n'y a
   simplement plus de PR.
