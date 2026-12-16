@@ -1,0 +1,3 @@
+# Paquets npm que le bot ne met jamais à jour (voir .github/deps-bot.md).
+# Une ligne par paquet, raison obligatoire après « # » :
+#   discord.js  # attend la correction de l'issue XYZ, à retirer ensuite

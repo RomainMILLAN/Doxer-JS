@@ -5,6 +5,8 @@ Ce bot est maintenant refacto en JavaScript pour plus de légéreter et revoir l
 
 Vous pouvez consulter [La documentation](./app/doc/documentation.md)
 
+Les dépendances sont mises à jour par un bot quotidien : voir [.github/deps-bot.md](./.github/deps-bot.md).
+
 <br>
 <br>
 <br>
