@@ -6,6 +6,6 @@ RUN mkdir -p /home/node/app/logs
 WORKDIR /home/node/app
 COPY ./app /home/node/app
 
-RUN npm install
+RUN npm ci
 RUN npx tsc
 CMD ["npm", "run", "start"]

@@ -1,0 +1,69 @@
+name: Deps updates
+
+on:
+  schedule:
+    # Jamais à l'heure pile : GitHub y retarde ou abandonne des exécutions planifiées.
+    # Le schedule n'est lu que sur la branche par défaut (develop).
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deps-updates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Même version majeure de Node que le Dockerfile. Pas de cache : rien n'est écrit
+      # dans le cache Actions par un job qui exécute npm sur du code tiers.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+
+      - name: Update
+        env:
+          MATURITY_DAYS: '3'
+        run: |
+          .ci/deps-bot.sh npm
+          .ci/deps-bot.sh report > "$RUNNER_TEMP/pr-body.md"
+          cat "$RUNNER_TEMP/pr-body.md" >> "$GITHUB_STEP_SUMMARY"
+
+      # Liste blanche (à garder identique à add-paths ci-dessous).
+      - name: Guard changed paths
+        run: |
+          allowed='^app/package-lock\.json$'
+          bad=$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev "$allowed" || true)
+          [ -z "$bad" ] || { echo "::error::fichiers hors liste blanche : $bad"; exit 1; }
+
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: token
+        with:
+          client-id: ${{ secrets.SECURITY_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.SECURITY_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      # Diff vide + branche existante : l'action supprime la branche, la PR périmée est fermée.
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          token: ${{ steps.token.outputs.token }}
+          branch: deps/daily
+          base: develop
+          delete-branch: true
+          sign-commits: true
+          commit-message: 'chore: Met à jour les dépendances'
+          title: 'chore: Met à jour les dépendances'
+          body-path: ${{ runner.temp }}/pr-body.md
+          labels: dependencies
+          reviewers: RomainMILLAN
+          add-paths: |
+            app/package-lock.json
